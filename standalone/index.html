@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video to MP3 (standalone)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, "Segoe UI", system-ui, sans-serif; background: #f4f5f7; color: #1f2328; }
+    main { max-width: 560px; margin: 0 auto; padding: 24px 16px; }
+    h1 { font-size: 1.4rem; margin: 0 0 4px; }
+    p.sub { margin: 0 0 20px; color: #57606a; font-size: .9rem; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+    label.drop { display: block; border: 2px dashed #b6bcc6; border-radius: 10px; padding: 28px 12px; text-align: center; cursor: pointer; }
+    label.drop.over { border-color: #3b82d4; background: #eef5fc; }
+    input[type=file] { display: none; }
+    .row { display: flex; gap: 12px; align-items: center; margin-top: 14px; }
+    select, button { font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid #c9ced6; background: #fff; }
+    button.primary { background: #3b82d4; border-color: #3b82d4; color: #fff; flex: 1; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    progress { width: 100%; height: 10px; margin-top: 14px; }
+    #status { margin-top: 10px; font-size: .9rem; color: #57606a; min-height: 1.2em; word-break: break-word; }
+    #result a { display: block; text-align: center; margin-top: 14px; padding: 12px; background: #1f883d; color: #fff; border-radius: 8px; text-decoration: none; }
+    audio { width: 100%; margin-top: 14px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Video to MP3</h1>
+  <p class="sub">No server needed. Open this file directly in your browser. Nothing is uploaded.</p>
+  <div class="card">
+    <label class="drop" id="drop">
+      <span id="fileName">Tap to choose a video, or drop it here</span>
+      <input type="file" id="file" accept="video/*,audio/*" />
+    </label>
+    <div class="row">
+      <select id="bitrate" aria-label="Quality">
+        <option value="128">128 kbps</option>
+        <option value="192" selected>192 kbps</option>
+        <option value="256">256 kbps</option>
+        <option value="320">320 kbps</option>
+      </select>
+      <button class="primary" id="go" disabled>Extract MP3</button>
+    </div>
+    <progress id="bar" max="100" value="0" class="hidden"></progress>
+    <div id="status"></div>
+    <div id="result" class="hidden"></div>
+  </div>
+</main>
+<script src="lame.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
